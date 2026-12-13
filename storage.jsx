@@ -1,7 +1,7 @@
 import React,{useEffect,useState,useRef} from 'react';
 import {createClient} from '@supabase/supabase-js';
 const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-let cloud=null;try{if(url&&key)cloud=createClient(url,key)}catch{}
+let cloud=null;try{if(url&&key)cloud=createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch{}
 function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open('nexus-offline',1);r.onupgradeneeded=()=>r.result.createObjectStore('workspace');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 export async function persist(notes){const d=await db();try{await new Promise((resolve,reject)=>{const t=d.transaction('workspace','readwrite');t.objectStore('workspace').put(notes,'notes');t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)})}finally{d.close()}}
 export async function recover(){const d=await db();try{return await new Promise((resolve,reject)=>{const r=d.transaction('workspace').objectStore('workspace').get('notes');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}finally{d.close()}}
