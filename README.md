@@ -4,3 +4,6 @@ Run supabase/schema.sql once in a new Supabase project. Add VITE_SUPABASE_URL an
 
 ## Installable app and images
 Install from the browser menu on Android, Windows, macOS, Linux and iOS (Safari Add to Home Screen). Images are compressed and stored in note snapshots, including exports and Drive backups. Offline app shell caches only same-origin static assets, not API responses. For persistent Drive login set GOOGLE_CLIENT_SECRET in Vercel (server-only, never VITE_), NEXUS_OAUTH_ORIGIN if using a different primary domain, and register https://nexus-notes-ten.vercel.app/api/drive?action=callback as an exact authorized redirect URI in Google Cloud. Testing mode refresh tokens may expire after seven days. Server stores encrypted refresh token in Secure HttpOnly cookie; access tokens are short-lived in memory. No password storage.
+
+## Drive backup v2
+My Drive/NEXUS Notes/notes.json contains note metadata and attachment references. My Drive/NEXUS Notes/images/ contains compressed binary images named by SHA-256 content hash. Existing images are reused; metadata is committed last. Legacy root nexus-universe.json remains readable and is not deleted. Local IndexedDB v2 stores metadata and image blobs in separate object stores. Portable JSON exports still embed images. Unreferenced Drive images are retained for safety; backups remain manual.
